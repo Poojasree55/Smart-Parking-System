@@ -115,8 +115,8 @@ score = (zoneScore × 0.40) + (distanceScore × 0.35) − peakHourPenalty − ne
 | Layer | Technology |
 |---|---|
 | Structure | HTML5 |
-| Styling | Vanilla CSS |
-| Logic | Vanilla JavaScript (ES6+) |
+| Styling | CSS |
+| Logic | JavaScript (ES6+) |
 | Algorithms | Dijkstra, Min-Heap, Graph, AI Heuristics |
 | Runtime | Browser (no backend) |
 
@@ -130,4 +130,4 @@ This project is for educational/academic purposes.
 
 ## 👩‍💻 Author
 
-**Pooja** — Smart Parking System | ADAA Project 2
+**Pooja Sree** — Smart Parking System | 
