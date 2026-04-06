@@ -1,0 +1,140 @@
+/* map.css - Map Specific Styling for Smart Parking System */
+
+.map-container-body {
+  background-color: #f4f6f9;
+  border-radius: 8px;
+  padding: 30px;
+}
+
+.map-controls {
+  margin-bottom: 20px;
+}
+
+.interactive-map {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  border: 2px dashed #bdc3c7;
+  border-radius: 10px;
+  padding: 80px 20px 20px 20px;
+  background-color: #fff;
+  min-height: 500px;
+}
+
+.gate-area {
+  position: absolute;
+  top: 15px;
+  left: 20px;
+  background: #34495e;
+  color: white;
+  padding: 10px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  z-index: 10;
+}
+
+#map-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr); /* Matching data.js COLS = 10 */
+  gap: 15px;
+  row-gap: 40px;
+  position: relative;
+}
+
+.map-slot {
+  position: relative;
+  height: 80px;
+  border: 2px solid #bdc3c7;
+  border-radius: 6px;
+  background-color: #eafaf1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+/* Base states */
+.map-slot.free {
+  border-color: #27ae60;
+  background-color: #eafaf1;
+  color: #27ae60;
+}
+
+.map-slot.occupied {
+  border-color: #e74c3c;
+  background-color: #fdedec;
+  color: #c0392b;
+  box-shadow: inset 0 0 10px rgba(231, 76, 60, 0.2);
+}
+
+.map-slot.reserved {
+  border-color: #f39c12;
+  background-color: #fef9e7;
+  color: #d35400;
+}
+
+/* Dynamic states for animations */
+.map-slot.path-highlight {
+  border-color: #2980b9 !important;
+  background-color: #eaf2fb !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(41, 128, 185, 0.3);
+}
+
+.map-slot.target-highlight {
+  border-color: #f39c12 !important;
+  background-color: #f1c40f !important;
+  color: #fff !important;
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(241, 196, 15, 0.6);
+  z-index: 5;
+}
+
+/* Zone Labels Row Indicator */
+.map-slot::before {
+  content: attr(data-zone) ' - ' attr(data-id);
+  position: absolute;
+  top: -20px;
+  font-size: 10px;
+  color: #7f8c8d;
+  white-space: nowrap;
+}
+
+.map-slot-icon {
+  font-size: 24px;
+}
+
+/* Animated Car Sprite */
+.animated-car {
+  position: absolute;
+  font-size: 32px;
+  top: 15px; /* Matches Gate area */
+  left: 20px;
+  z-index: 100;
+  transition: top 0.5s linear, left 0.5s linear, transform 0.2s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.animated-car.driving {
+  opacity: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 800px) {
+  #map-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  #map-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

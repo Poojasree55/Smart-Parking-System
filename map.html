@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Map - Smart Parking System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="map.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-brand">
+    <div class="nav-icon">P</div>
+    <div>
+      <p class="nav-title">Smart Parking System - Live Map</p>
+      <p class="nav-sub">Visualizing Dijkstra Algorithm & Allocations</p>
+    </div>
+  </div>
+  <div>
+    <a href="index.html" class="btn btn-grey" style="margin-right: 15px; text-decoration: none;">&larr; Back to Dashboard</a>
+  </div>
+</header>
+
+<main class="body-grid" style="grid-template-columns: 1fr;">
+  <section class="col-main" style="max-width: 1200px; margin: 0 auto; width: 100%;">
+    
+    <div class="card map-controls">
+      <div class="card-head">&#9881; Map Controls</div>
+      <div class="card-body" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+        <button class="btn btn-blue" onclick="onMapPark()">&#128663; Simulate Arrival (Park Car)</button>
+        <button class="btn btn-red" onclick="onMapRemove()">&#8593; Simulate Departure (Remove Random Car)</button>
+        <div style="flex-grow: 1;"></div>
+        <div id="map-status-msg" style="font-weight: bold; color: #e74c3c;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">&#128506; Interactive Parking Map (Graph Representation)</div>
+      <div class="card-body map-container-body" style="position: relative; overflow-x: auto;">
+        
+        <!-- Interactive Graph Area -->
+        <div id="interactive-map" class="interactive-map">
+          <!-- Gate / Entry -->
+          <div class="gate-area">
+            <div>&#128663; Entry Gate (A1)</div>
+          </div>
+          
+          <!-- Parking Map Grid Will Be Rendered Here -->
+          <div id="map-grid"></div>
+          
+          <!-- Animated Car Element -->
+          <div id="animated-car" class="animated-car">&#128663;</div>
+        </div>
+
+        <div class="legend" style="margin-top: 20px;">
+          <div class="leg-item"><span class="leg-box" style="background:#eafaf1;border-color:#27ae60"></span>Free</div>
+          <div class="leg-item"><span class="leg-box" style="background:#fdedec;border-color:#e74c3c"></span>Occupied</div>
+          <div class="leg-item"><span class="leg-box" style="background:#fef9e7;border-color:#e67e22"></span>Reserved</div>
+          <div class="leg-item"><span class="leg-box" style="background:#3498db;border-color:#2980b9"></span>Active Path</div>
+          <div class="leg-item"><span class="leg-box" style="background:#f1c40f;border-color:#f39c12"></span>Target Slot</div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="algo.js"></script>
+<script src="map.js"></script>
+
+</body>
+</html>

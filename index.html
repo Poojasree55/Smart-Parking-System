@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Parking System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-brand">
+    <div class="nav-icon">P</div>
+    <div>
+      <p class="nav-title">Smart Parking System</p>
+      <p class="nav-sub">Slot Optimization — Dijkstra + Min-Heap + Graph + AI</p>
+    </div>
+  </div>
+  <div>
+    <a href="map.html" class="btn btn-blue" style="margin-right: 15px; text-decoration: none;">Interactive Map</a>
+    <span class="live-dot">&#11044; LIVE</span>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <div class="stat"><span class="stat-num" id="stat-free" style="color:#27ae60">--</span><span class="stat-lbl">Available</span></div>
+  <div class="stat-sep"></div>
+  <div class="stat"><span class="stat-num" id="stat-occ"  style="color:#e74c3c">--</span><span class="stat-lbl">Occupied</span></div>
+  <div class="stat-sep"></div>
+  <div class="stat"><span class="stat-num" id="stat-res"  style="color:#e67e22">--</span><span class="stat-lbl">Reserved</span></div>
+  <div class="stat-sep"></div>
+  <div class="stat"><span class="stat-num" style="color:#2980b9">40</span><span class="stat-lbl">Total Slots</span></div>
+</div>
+
+<main class="body-grid">
+
+  <section class="col-main">
+
+    <!-- ENTRY CARD -->
+    <div class="card">
+      <div class="card-head">&#128663; Vehicle Entry</div>
+      <div class="card-body">
+        <div class="form-row">
+          <div class="field">
+            <label>Vehicle Number</label>
+            <input id="inp-vehicle" placeholder="TS-09-AB-1234" />
+          </div>
+          <div class="field">
+            <label>Vehicle Type</label>
+            <select id="inp-type">
+              <option>Car</option>
+              <option>Motorcycle</option>
+              <option>SUV</option>
+              <option>Electric Vehicle</option>
+              <option>Truck</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Entry Gate</label>
+            <select id="inp-gate">
+              <option value="0">Gate 1 — Zone A</option>
+              <option value="9">Gate 2 — Far Side</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>&nbsp;</label>
+            <button class="btn btn-blue"  onclick="onFind()">&#128269; Find Slot</button>
+          </div>
+          <div class="field">
+            <label>&nbsp;</label>
+            <button class="btn btn-green" onclick="onPark()">&#10003; Park</button>
+          </div>
+          <div class="field">
+            <label>&nbsp;</label>
+            <button class="btn btn-grey"  onclick="onReset()">&#8634; Reset</button>
+          </div>
+        </div>
+
+        <div class="result-panel" id="result-panel">
+          <div class="result-label">Nearest available slot found —</div>
+          <div class="result-big"  id="res-slot">—</div>
+          <div class="result-zone" id="res-zone">—</div>
+          <div class="result-row">
+            <span>Distance: <b id="res-dist">—</b> units</span>
+            <span>Heap ops: <b id="res-heap">—</b></span>
+            <span>Iterations: <b id="res-iter">—</b></span>
+            <span>AI Score: <b id="res-ai" class="ai-color">—</b>%</span>
+          </div>
+          <div class="result-path" id="res-path">Path: —</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRID CARD -->
+    <div class="card">
+      <div class="card-head">
+        &#128506; Parking Grid
+        <span class="card-sub">Entry gate at A1 — Zone A is closest</span>
+      </div>
+      <div class="card-body">
+        <div id="grid-wrap"></div>
+        <div class="legend">
+          <div class="leg-item"><span class="leg-box" style="background:#eafaf1;border-color:#a9dfbf"></span>Free</div>
+          <div class="leg-item"><span class="leg-box" style="background:#fdedec;border-color:#f1948a"></span>Occupied</div>
+          <div class="leg-item"><span class="leg-box" style="background:#fef9e7;border-color:#f9e79f"></span>Reserved</div>
+          <div class="leg-item"><span class="leg-box" style="background:#eaf2fb;border-color:#85c1e9"></span>Dijkstra Path</div>
+          <div class="leg-item"><span class="leg-box" style="background:#2980b9;border-color:#1a5276"></span>Best Slot</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <aside class="col-side">
+
+    <!-- ALGORITHMS -->
+    <div class="card">
+      <div class="card-head">&#9881; Algorithms Used</div>
+      <div class="algo-list">
+        <div class="algo-item" style="border-color:#2980b9">
+          <p class="algo-name" style="color:#2980b9">Dijkstra's Algorithm</p>
+          <span class="algo-tag" style="background:#eaf2fb;color:#1a5276">O((V+E) log V)</span>
+          <p class="algo-desc">Shortest weighted path from gate to every slot. Guarantees the nearest free slot.</p>
+        </div>
+        <div class="algo-item" style="border-color:#27ae60">
+          <p class="algo-name" style="color:#27ae60">Min-Heap Priority Queue</p>
+          <span class="algo-tag" style="background:#eafaf1;color:#1e8449">O(log n) extract</span>
+          <p class="algo-desc">Always pops the nearest unvisited node. Powers Dijkstra efficiently.</p>
+        </div>
+        <div class="algo-item" style="border-color:#e67e22">
+          <p class="algo-name" style="color:#e67e22">Weighted Graph G(V,E)</p>
+          <span class="algo-tag" style="background:#fef5e4;color:#9a5300">40 nodes &middot; 66 edges</span>
+          <p class="algo-desc">Slot = node. Aisle = edge. Horizontal weight 1.2, vertical 2.0.</p>
+        </div>
+        <div class="algo-item" style="border-color:#8e44ad;margin-bottom:0">
+          <p class="algo-name" style="color:#8e44ad">AI Recommendation</p>
+          <span class="algo-tag" style="background:#f5eef8;color:#6c3483">Score 0–100%</span>
+          <p class="algo-desc">Scores slots by time of day, zone, and neighbour occupancy.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PARKED NOW -->
+    <div class="card">
+      <div class="card-head">
+        &#128664; Currently Parked
+        <span class="count-tag" id="parked-count">0</span>
+      </div>
+      <div id="parked-list"><p class="empty-msg">No vehicles parked</p></div>
+      <div class="card-footer">
+        <button class="btn btn-red" style="width:100%" onclick="onExitOpen()">&#8593; Vehicle Exit</button>
+      </div>
+    </div>
+
+    <!-- LOG -->
+    <div class="card">
+      <div class="card-head">
+        &#128209; System Log
+        <button class="btn btn-grey btn-sm" style="float:right" onclick="logClear()">Clear</button>
+      </div>
+      <div class="card-body" style="padding:8px">
+        <div class="log-box" id="sys-log">
+          <p class="l-info">[boot] SmartPark ready</p>
+          <p class="l-info">[boot] Graph: 40 nodes, 66 edges</p>
+          <p class="l-info">[boot] Dijkstra + Min-Heap loaded</p>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+</main>
+
+<!-- EXIT MODAL -->
+<div class="overlay" id="overlay" onclick="onExitClose()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      &#8593; Vehicle Exit
+      <span onclick="onExitClose()" style="cursor:pointer;font-size:18px">&#10005;</span>
+    </div>
+    <div class="modal-body">
+      <div class="field" style="margin-bottom:14px">
+        <label style="font-size:12px;font-weight:700;color:#555">Select Vehicle</label>
+        <select id="exit-select" style="width:100%;margin-top:4px;padding:8px;border:1px solid #ccc;border-radius:5px;font-size:12px" onchange="onExitSelect()">
+          <option value="">-- Select --</option>
+        </select>
+      </div>
+      <div id="exit-receipt" style="display:none">
+        <div class="rcp-row"><span class="rcp-k">Slot</span>     <span class="rcp-v" id="rcp-slot">—</span></div>
+        <div class="rcp-row"><span class="rcp-k">Type</span>     <span class="rcp-v" id="rcp-type">—</span></div>
+        <div class="rcp-row"><span class="rcp-k">Entry</span>    <span class="rcp-v" id="rcp-entry">—</span></div>
+        <div class="rcp-row"><span class="rcp-k">Duration</span> <span class="rcp-v" id="rcp-dur">—</span></div>
+        <div class="rcp-total"><span>Fare</span><span id="rcp-fare">&#8377;0</span></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-grey" onclick="onExitClose()">Cancel</button>
+      <button class="btn btn-red"  onclick="onExitConfirm()">Confirm Exit</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="algo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
