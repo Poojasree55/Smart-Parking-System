@@ -11,7 +11,6 @@
 - 📊 **Live Parking Grid** — Visual 4×10 grid displaying real-time slot status (Free / Occupied / Reserved / Path / Best)
 - 🗺️ **Interactive Map View** — Graph-based visual representation of parking layout and distances
 - 🚗 **Vehicle Entry & Exit** — Full lifecycle management with fare calculation and receipts
-- 📡 **Simulated IoT Sensors** — Random vehicle arrivals simulated every 8 seconds
 - 📋 **System Log** — Live event log tracking all parking operations and algorithm stats
 
 ---
